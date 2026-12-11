@@ -67,52 +67,8 @@ export default function App() {
     };
   }, []);
 
-  // Scroll-Reveal Animation (Respects prefers-reduced-motion and degrades gracefully)
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targets = Array.from(document.querySelectorAll<HTMLElement>('.reveal-on-scroll'));
-
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      for (const el of targets) {
-        el.classList.add('is-visible');
-      }
-      return;
-    }
-
-    document.documentElement.classList.add('reveal-ready');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      {
-        threshold: 0.08,
-        rootMargin: '0px 0px -30px 0px',
-      }
-    );
-
-    for (const el of targets) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
-        el.classList.add('is-visible');
-      } else {
-        observer.observe(el);
-      }
-    }
-
-    return () => {
-      observer.disconnect();
-      document.documentElement.classList.remove('reveal-ready');
-    };
-  }, []);
-
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1B2A36]">
+    <div className="min-h-screen flex flex-col bg-white text-[#28343C]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0F3D5E] focus:text-white focus:rounded focus:text-sm focus:font-semibold"
@@ -120,39 +76,39 @@ export default function App() {
         Skip to main content
       </a>
 
-      {/* SECTION 1 — HEADER */}
+      {/* SECTION 1 - HEADER */}
       <Header activeSectionId={activeSectionId} />
 
       <main id="main-content" className="flex-1">
-        {/* SECTION 2 — HERO */}
+        {/* SECTION 2 - HERO */}
         <HeroSection />
 
-        {/* SECTION 3 — SERVICES */}
+        {/* SECTION 3 - SERVICES */}
         <ServicesSection />
 
-        {/* SECTION 4 — WHY CHOOSE US */}
+        {/* SECTION 4 - WHY CHOOSE US */}
         <WhyChooseUsSection />
 
-        {/* SECTION 5 — PROJECT GALLERY & BEFORE/AFTER COMPARISON */}
+        {/* SECTION 5 - PROJECT GALLERY & BEFORE/AFTER COMPARISON */}
         <GalleryAndComparisonSection />
 
-        {/* SECTION 6 — OUR PROCESS */}
+        {/* SECTION 6 - OUR PROCESS */}
         <ProcessSection />
 
-        {/* SECTION 7 — CUSTOMER REVIEWS */}
+        {/* SECTION 7 - CUSTOMER REVIEWS */}
         <ReviewsSection />
 
-        {/* SECTION 8 — FAQ */}
+        {/* SECTION 8 - FAQ */}
         <FaqSection />
 
-        {/* SECTION 9 — FREE QUOTE FORM */}
+        {/* SECTION 9 - FREE QUOTE FORM */}
         <QuoteFormSection />
 
-        {/* SECTION 10 — CONTACT & VISIT OUR SHOP */}
+        {/* SECTION 10 - CONTACT & VISIT OUR SHOP */}
         <ContactSection />
       </main>
 
-      {/* SECTION 11 — FOOTER */}
+      {/* SECTION 11 - FOOTER */}
       <Footer />
 
       {/* PERSISTENT CONVERSION ELEMENTS */}

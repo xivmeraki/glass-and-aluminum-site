@@ -64,7 +64,7 @@ export const PersistentControls: React.FC = () => {
             onClick={scrollToTop}
             aria-label="Back to top"
             title="Back to top"
-            className="group relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#C9D1D8] text-[#0F3D5E] hover:border-[#1E6FA8] hover:text-[#1E6FA8] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+            className="group relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C5CDD2] bg-white text-[#102F46] shadow-sm transition-all duration-200 hover:scale-105 hover:border-[#2676A5] hover:text-[#2676A5] hover:shadow-md sm:h-11 sm:w-11"
           >
             <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             <span className="hidden md:block pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-13 whitespace-nowrap bg-[#0F3D5E] text-white text-xs font-medium px-2.5 py-1 rounded shadow-sm">
@@ -79,7 +79,7 @@ export const PersistentControls: React.FC = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with us on Messenger"
-          className="group relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1E6FA8] text-white hover:bg-[#0F3D5E] shadow-md flex items-center justify-center transition-colors"
+          className="group relative flex h-10 w-10 items-center justify-center rounded-full bg-[#2676A5] text-white shadow-md transition-all duration-200 hover:scale-105 hover:bg-[#102F46] hover:shadow-lg sm:h-12 sm:w-12"
         >
           <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
           <span className="hidden md:block pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-14 whitespace-nowrap bg-[#0F3D5E] text-white text-xs font-medium px-2.5 py-1 rounded shadow-sm">
@@ -91,7 +91,7 @@ export const PersistentControls: React.FC = () => {
         <a
           href={formatTelHref(SITE_CONFIG.phone)}
           aria-label={`Call ${SITE_CONFIG.phone}`}
-          className="group relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0F3D5E] text-white hover:bg-[#1E6FA8] shadow-md flex items-center justify-center transition-colors"
+          className="group relative flex h-10 w-10 items-center justify-center rounded-full bg-[#102F46] text-white shadow-md transition-all duration-200 hover:scale-105 hover:bg-[#2676A5] hover:shadow-lg sm:h-12 sm:w-12"
         >
           <Phone className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
           <span className="hidden md:block pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute right-14 whitespace-nowrap bg-[#0F3D5E] text-white text-xs font-medium px-2.5 py-1 rounded shadow-sm tabular-nums">
@@ -103,12 +103,12 @@ export const PersistentControls: React.FC = () => {
       {/* Mobile-Only Sticky Bottom Quote Bar */}
       {showMobileStickyBar && (
         <div
-          className="sm:hidden fixed inset-x-0 bottom-0 z-30 bg-white/95 backdrop-blur-xs border-t border-[#C9D1D8] px-4 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgba(15,61,94,0.08)]"
+          className="sm:hidden fixed inset-x-0 bottom-0 z-30 border-t border-[#C5CDD2] bg-white px-4 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgba(16,47,70,0.08)]"
           data-testid="mobile-sticky-cta"
         >
           <a
             href="#free-quote"
-            className="w-full inline-flex items-center justify-center px-4 py-2 rounded text-sm font-semibold bg-[#F59E0B] text-[#1B2A36] hover:bg-[#D97706] transition-colors"
+            className="inline-flex w-full items-center justify-center bg-[#D99A32] px-4 py-2 text-sm font-bold text-[#102F46] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E2AD56] hover:shadow-md"
           >
             Get a Free Estimate
           </a>

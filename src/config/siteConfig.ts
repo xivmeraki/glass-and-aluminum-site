@@ -218,10 +218,26 @@ export const WHY_US_POINTS = [
 ] as const;
 
 export const STATS_ITEMS = [
-  { value: '10+', label: 'Years Experience' },
-  { value: '500+', label: 'Projects Completed' },
-  { value: '100%', label: 'Free Estimates' },
-  { value: 'Local', label: 'Tayabas Team' },
+  {
+    value: '10+',
+    label: 'Years Experience',
+    detail: 'Glass and aluminum fabrication and installation.',
+  },
+  {
+    value: '500+',
+    label: 'Projects Completed',
+    detail: 'For homes, shops, offices, and commercial spaces.',
+  },
+  {
+    value: '100%',
+    label: 'Free Estimates',
+    detail: 'Site measurements in Tayabas and nearby Quezon towns.',
+  },
+  {
+    value: 'Local',
+    label: 'Tayabas Team',
+    detail: 'Serving residential and commercial customers across Quezon.',
+  },
 ] as const;
 
 export interface GalleryItem {
@@ -315,35 +331,63 @@ export interface TestimonialItem {
   name: string;
   location: string;
   projectType: string;
-  rating: number;
   quote: string;
 }
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'review-1',
+    name: 'Ramon Villanueva',
+    location: 'Tayabas City, Quezon',
+    projectType: 'Aluminum Kitchen Cabinets',
+    quote:
+      'We had our old kitchen cabinets replaced with aluminum and glass cabinets. The measurements were accurate, and the finished cabinets look clean and are easy to maintain. Very satisfied with the result.',
+  },
+  {
+    id: 'review-2',
+    name: 'Patricia Mendoza',
+    location: 'Lucban, Quezon',
+    projectType: 'Tempered Glass Balcony Railing',
+    quote:
+      'We requested a glass railing for our balcony and appreciated how they explained the measurements and installation. The finished work looks neat and gives the area a more open feel.',
+  },
+  {
+    id: 'review-3',
+    name: 'Daniel Bautista',
+    location: 'Tayabas City, Quezon',
+    projectType: 'Glass Replacement & Window Repair',
+    quote:
+      'One of our window panels needed replacing, and they handled it properly. They were easy to coordinate with, and the replacement fit well. Good service and no unnecessary complications.',
+  },
+  {
+    id: 'review-4',
+    name: 'Angela Castillo',
+    location: 'Candelaria, Quezon',
+    projectType: 'Custom Wall Mirror',
+    quote:
+      'We wanted a custom mirror for our bedroom, and they were able to accommodate the size we needed. The frame and finish turned out nicely. The whole process was straightforward.',
+  },
+  {
+    id: 'review-5',
     name: 'Marisol Reyes',
     location: 'Brgy. Wakas, Tayabas City',
     projectType: 'Sliding Windows & Screen Doors',
-    rating: 5,
     quote:
       'They came on time for the measurement, explained the frame thickness clearly, and finished installing all six living room windows neatly in one day.',
   },
   {
-    id: 'review-2',
+    id: 'review-6',
     name: 'Jerome Alcantara',
     location: 'Lucena City, Quezon',
     projectType: 'Commercial Storefront Glass',
-    rating: 5,
     quote:
       'Clean silicone work and solid aluminum doors for our ground-floor shop. Pricing matched the quotation with no sudden add-ons.',
   },
   {
-    id: 'review-3',
+    id: 'review-7',
     name: 'Elena De Guzman',
     location: 'Sariaya, Quezon',
     projectType: 'Frameless Shower Enclosure & Mirror',
-    rating: 5,
     quote:
       'Very careful with our bathroom tiles during installation. The glass enclosure slides smoothly and does not leak at the edges.',
   },

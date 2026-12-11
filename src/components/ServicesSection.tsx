@@ -5,59 +5,69 @@ import { ServiceIcon } from './GlassPaneLogo';
 
 export const ServicesSection: React.FC = () => {
   return (
-    <section
-      id="services"
-      className="section-divider bg-[#F4F8FB] py-16 sm:py-20 lg:py-24"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="reveal-on-scroll max-w-2xl mb-10 sm:mb-12">
-          <p className="text-xs font-semibold tracking-[0.12em] text-[#1E6FA8] uppercase mb-2">
-            WHAT WE DO
-          </p>
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F3D5E] tracking-tight mb-3">
-            Glass &amp; Aluminum Solutions for Every Space
-          </h2>
-          <p className="text-base text-[#647482] leading-relaxed">
-            From residential home builds and renovations to retail storefronts and office
-            partitions across Tayabas City and nearby Quezon towns, every piece is
-            custom-fitted for durability and clean lines.
-          </p>
-        </div>
-
-        {/* 8 Service Cards Grid (No Photographs) */}
-        <div className="reveal-on-scroll grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {SERVICES.map((service) => (
-            <article
-              key={service.id}
-              className="group bg-white border border-[#E2E8ED] rounded-md p-6 flex flex-col justify-between transition-all duration-200 hover:border-[#1E6FA8] hover:shadow-sm"
+    <section id="services" className="bg-[#F5F3EE] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="reveal-on-scroll lg:col-span-4">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#2676A5]">
+              Our services
+            </p>
+            <h2 className="font-heading text-4xl leading-[1.08] tracking-tight text-[#102F46] sm:text-5xl">
+              Thoughtful work.
+              <br />
+              Made to measure.
+            </h2>
+            <p className="mt-5 max-w-md text-sm leading-7 text-[#5E6A71] sm:text-base">
+              From residential home builds and renovations to retail storefronts and
+              office partitions across Tayabas City and nearby Quezon towns, every
+              piece is custom-fitted for durability and clean lines.
+            </p>
+            <p className="mt-7 border-l-2 border-[#D99A32] pl-4 text-sm font-semibold text-[#28343C]">
+              Residential and commercial projects welcome.
+            </p>
+            <a
+              href="#free-quote"
+              className="group mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#102F46] underline decoration-[#D99A32] decoration-2 underline-offset-4 transition-colors hover:text-[#2676A5]"
             >
-              <div>
-                <div className="w-10 h-10 rounded bg-[#F4F8FB] border border-[#E2E8ED] flex items-center justify-center text-[#1E6FA8] mb-4 group-hover:bg-[#1E6FA8] group-hover:text-white group-hover:border-[#1E6FA8] transition-colors duration-200">
-                  <ServiceIcon icon={service.icon} className="w-5 h-5" />
-                </div>
-                <h3 className="font-heading text-base font-semibold text-[#0F3D5E] leading-snug mb-2">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-[#647482] leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
+              Request a free estimate
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
 
-        {/* Section Footer Note + Contextual CTA */}
-        <div className="reveal-on-scroll mt-8 pt-6 border-t border-[#E2E8ED] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <p className="text-sm font-medium text-[#647482]">
-            Residential and commercial projects welcome.
-          </p>
-          <a
-            href="#free-quote"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-semibold bg-[#1E6FA8] text-white hover:bg-[#0F3D5E] transition-colors self-start sm:self-auto whitespace-nowrap"
-          >
-            <span>Request a Free Estimate</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </a>
+          <div className="reveal-on-scroll grid gap-x-8 lg:col-span-8 lg:grid-cols-2 lg:gap-x-10">
+            {SERVICES.map((service, index) => (
+              <article
+                key={service.id}
+                className="group border-t border-[#C5CDD2] py-5 sm:py-6"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="mt-0.5 min-w-8 font-mono text-xs font-semibold tracking-wide text-[#2676A5]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="font-heading text-lg leading-snug text-[#102F46] sm:text-xl">
+                        {service.title}
+                      </h3>
+                      <ServiceIcon
+                        icon={service.icon}
+                        className="h-5 w-5 shrink-0 text-[#2676A5]"
+                      />
+                    </div>
+                    <p className="mt-2 text-sm leading-6 text-[#5E6A71]">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+            <div className="border-t border-[#C5CDD2] pt-5 text-xs uppercase tracking-[0.12em] text-[#5E6A71] sm:pt-6 lg:col-span-2">
+              Fabrication &amp; installation · Tayabas City and nearby Quezon towns
+            </div>
+          </div>
         </div>
       </div>
     </section>

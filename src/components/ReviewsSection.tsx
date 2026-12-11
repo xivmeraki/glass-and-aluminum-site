@@ -1,65 +1,63 @@
 import React from 'react';
-import { Star } from 'lucide-react';
 import { TESTIMONIALS } from '../config/siteConfig';
 
 export const ReviewsSection: React.FC = () => {
   return (
     <section
       id="reviews"
-      className="section-divider bg-[#F4F8FB] py-16 sm:py-20 lg:py-24"
+      className="bg-[#102F46] py-16 text-white sm:py-20 lg:py-24"
+      aria-label="Customer testimonials"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="reveal-on-scroll flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-12">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.12em] text-[#1E6FA8] uppercase mb-2">
-              CUSTOMER FEEDBACK
-            </p>
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F3D5E] tracking-tight">
-              What Our Customers Say
-            </h2>
-          </div>
-          <p className="text-xs text-[#647482]">
-            Sample reviews. Replace with real customer feedback.
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="reveal-on-scroll mb-9 sm:mb-12">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#D99A32]">
+            Customer feedback
           </p>
+          <h2 className="font-heading text-4xl leading-tight tracking-tight text-white sm:text-5xl">
+            What Our Customers Say
+          </h2>
         </div>
 
-        <div className="reveal-on-scroll grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {TESTIMONIALS.map((review) => (
-            <article
-              key={review.id}
-              className="bg-white border border-[#E2E8ED] rounded-md p-6 flex flex-col justify-between gap-5"
-            >
-              <div className="space-y-3">
-                <div
-                  className="flex items-center gap-1 text-[#F59E0B]"
-                  aria-label={`${review.rating} out of 5 stars`}
-                >
-                  {Array.from({ length: review.rating }).map((_, idx) => (
-                    <Star
-                      key={idx}
-                      className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B]"
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
+        <div
+          className="testimonial-marquee"
+          tabIndex={0}
+          aria-label="Customer testimonials. The carousel pauses when focused or hovered."
+        >
+          <div className="testimonial-marquee-track">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                className="testimonial-marquee-group"
+                aria-hidden={copy === 1}
+              >
+                {TESTIMONIALS.map((review) => (
+                  <article
+                    key={review.id}
+                    className="testimonial-slide flex min-h-[330px] flex-col border border-white/25 bg-white p-5 text-[#28343C] shadow-sm sm:p-6"
+                  >
+                    <div className="border-b border-[#D8DDDF] pb-4">
+                      <p className="text-[10px] font-bold uppercase leading-5 tracking-[0.12em] text-[#2676A5] sm:text-xs">
+                        {review.projectType}
+                      </p>
+                    </div>
 
-                <blockquote className="text-sm sm:text-base text-[#1B2A36] leading-relaxed">
-                  &ldquo;{review.quote}&rdquo;
-                </blockquote>
+                    <blockquote className="mt-5 flex-1 border-l-2 border-[#D99A32] pl-4 text-sm leading-7 text-[#28343C] sm:text-base">
+                      &ldquo;{review.quote}&rdquo;
+                    </blockquote>
+
+                    <footer className="mt-6 border-t border-[#D8DDDF] pt-4">
+                      <div className="font-heading text-lg text-[#102F46]">
+                        {review.name}
+                      </div>
+                      <div className="mt-1 text-xs text-[#5E6A71]">
+                        {review.location}
+                      </div>
+                    </footer>
+                  </article>
+                ))}
               </div>
-
-              <footer className="pt-4 border-t border-[#E2E8ED]">
-                <div className="font-heading text-sm font-semibold text-[#0F3D5E]">
-                  {review.name}
-                </div>
-                <div className="text-xs text-[#647482] mt-0.5">
-                  <span>{review.location}</span>
-                  <span aria-hidden="true"> · </span>
-                  <span>{review.projectType}</span>
-                </div>
-              </footer>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -73,23 +73,23 @@ export const QuoteFormSection: React.FC = () => {
   return (
     <section
       id="free-quote"
-      className="section-divider bg-[#F4F8FB] py-16 sm:py-20 lg:py-24"
+      className="bg-[#102F46] py-16 text-white sm:py-20 lg:py-28"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="reveal-on-scroll mb-8 sm:mb-10">
-          <p className="text-xs font-semibold tracking-[0.12em] text-[#1E6FA8] uppercase mb-2">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#D99A32]">
             LET&apos;S DISCUSS YOUR PROJECT
           </p>
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F3D5E] tracking-tight mb-3">
+          <h2 className="font-heading mb-3 text-4xl leading-tight tracking-tight sm:text-5xl">
             Request Your FREE Estimate
           </h2>
-          <p className="text-base text-[#647482] max-w-2xl leading-relaxed">
+          <p className="max-w-2xl text-sm leading-7 text-white/70 sm:text-base">
             Tell us a little about your project, and we&apos;ll get in touch to discuss your
             requirements.
           </p>
         </div>
 
-        <div className="reveal-on-scroll bg-white border border-[#C9D1D8] rounded-md p-6 sm:p-8 shadow-xs">
+        <div className="reveal-on-scroll border border-[#C5CDD2] bg-[#F5F3EE] p-5 text-[#28343C] sm:p-8 lg:p-10">
           {submittedData ? (
             <div
               role="status"
@@ -109,7 +109,7 @@ export const QuoteFormSection: React.FC = () => {
                   <p className="text-sm sm:text-base text-[#647482] mt-1">
                     Thank you, <span className="font-medium text-[#1B2A36]">{submittedData.fullName}</span>.
                     Your inquiry details passed validation and are ready below. Because this is a
-                    front-end preview, no automated message has been transmitted—please call or
+                    front-end preview, no automated message has been transmitted. Please call or
                     message us directly for immediate scheduling.
                   </p>
                 </div>
@@ -452,7 +452,7 @@ export const QuoteFormSection: React.FC = () => {
                 </p>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded text-sm sm:text-base font-semibold bg-[#F59E0B] text-[#1B2A36] hover:bg-[#D97706] active:scale-[0.99] transition-all duration-150 cursor-pointer shadow-xs"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded text-sm sm:text-base font-semibold bg-[#D99A32] text-[#102F46] hover:bg-[#E2AD56] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer hover:shadow-lg"
                 >
                   Request My Free Estimate
                 </button>

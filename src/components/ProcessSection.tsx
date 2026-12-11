@@ -1,67 +1,40 @@
 import React from 'react';
 import { PROCESS_STEPS } from '../config/siteConfig';
-import { ProcessIcon } from './GlassPaneLogo';
 
 export const ProcessSection: React.FC = () => {
   return (
-    <section
-      id="process"
-      className="section-divider bg-white py-16 sm:py-20 lg:py-24"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="reveal-on-scroll max-w-2xl mb-12">
-          <p className="text-xs font-semibold tracking-[0.12em] text-[#1E6FA8] uppercase mb-2">
-            HOW IT WORKS
-          </p>
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F3D5E] tracking-tight mb-3">
-            From First Inquiry to Final Installation
-          </h2>
-          <p className="text-base text-[#647482] leading-relaxed">
+    <section id="process" className="bg-[#F5F3EE] py-16 sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="reveal-on-scroll mb-12 grid gap-5 lg:mb-16 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#2676A5]">
+              How it works
+            </p>
+            <h2 className="font-heading text-4xl leading-[1.08] tracking-tight text-[#102F46] sm:text-5xl">
+              From first inquiry
+              <br className="hidden sm:block" /> to final installation.
+            </h2>
+          </div>
+          <p className="max-w-lg text-sm leading-7 text-[#5E6A71] sm:text-base lg:col-span-5 lg:justify-self-end">
             A clear, five-step workflow designed to keep measurements accurate, pricing
             transparent, and installation clean from start to finish.
           </p>
         </div>
 
-        {/* Desktop: Horizontal Timeline with Connecting Line | Mobile: Vertical Stacked Timeline */}
-        <ol className="reveal-on-scroll relative grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-5">
-          {/* Desktop Horizontal Connecting Hairline */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute top-6 left-[10%] right-[10%] h-px bg-[#C9D1D8]"
-          />
-
-          {PROCESS_STEPS.map((step, index) => (
+        <ol className="reveal-on-scroll grid gap-0 border-t border-[#C5CDD2] lg:grid-cols-5">
+          {PROCESS_STEPS.map((step) => (
             <li
               key={step.stepNumber}
-              className="relative flex lg:flex-col items-start gap-4 lg:gap-4"
+              className="relative grid grid-cols-[48px_1fr] gap-4 border-b border-[#C5CDD2] py-5 sm:grid-cols-[64px_1fr] sm:py-6 lg:grid-cols-1 lg:border-b-0 lg:border-l lg:px-5 lg:py-0 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
             >
-              {/* Mobile Vertical Connecting Line */}
-              {index < PROCESS_STEPS.length - 1 && (
-                <div
-                  aria-hidden="true"
-                  className="lg:hidden absolute left-6 top-12 bottom-[-24px] w-px bg-[#C9D1D8]"
-                />
-              )}
-
-              {/* Step Marker + Icon */}
-              <div className="relative z-10 flex items-center gap-3 shrink-0">
-                <div className="w-12 h-12 rounded-md bg-white border border-[#1E6FA8] text-[#0F3D5E] flex items-center justify-center shadow-xs">
-                  <ProcessIcon icon={step.icon} className="w-5 h-5 text-[#1E6FA8]" />
-                </div>
-                <span className="lg:hidden text-xs font-semibold tracking-wider text-[#1E6FA8] tabular-nums">
-                  STEP {step.stepNumber}
-                </span>
-              </div>
-
-              {/* Step Content */}
-              <div className="pt-0.5 lg:pt-1">
-                <span className="hidden lg:inline-block text-xs font-semibold tracking-wider text-[#1E6FA8] tabular-nums mb-1">
-                  STEP {step.stepNumber}
-                </span>
-                <h3 className="font-heading text-base font-semibold text-[#0F3D5E] mb-1.5">
+              <span className="font-mono text-2xl font-medium leading-none text-[#2676A5] sm:text-3xl lg:mb-7 lg:mt-5">
+                {step.stepNumber}
+              </span>
+              <div>
+                <h3 className="font-heading text-xl leading-snug text-[#102F46] sm:text-2xl">
                   {step.title}
                 </h3>
-                <p className="text-sm text-[#647482] leading-relaxed">
+                <p className="mt-2 text-sm leading-6 text-[#5E6A71]">
                   {step.description}
                 </p>
               </div>

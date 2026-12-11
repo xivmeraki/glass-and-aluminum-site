@@ -47,19 +47,19 @@ export const Header: React.FC<HeaderProps> = ({ activeSectionId }) => {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-shadow duration-200 border-b border-[#E2E8ED] ${
+      className={`sticky top-0 z-40 w-full transition-shadow duration-200 border-b border-[#D8DDDF] ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-sm shadow-sm'
-          : 'bg-white'
+          ? 'bg-[#F5F3EE]/95 shadow-sm'
+          : 'bg-[#F5F3EE]'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[76px] flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 text-[#0F3D5E] font-heading font-semibold text-base sm:text-lg tracking-tight whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2.5 text-[#102F46] font-heading text-base sm:text-lg tracking-tight whitespace-nowrap shrink-0"
         >
-          <GlassPaneLogo className="w-7 h-7 text-[#0F3D5E] shrink-0" />
+          <GlassPaneLogo className="w-7 h-7 text-[#102F46] shrink-0" />
           <span>{SITE_CONFIG.wordmark}</span>
         </a>
 
@@ -74,8 +74,8 @@ export const Header: React.FC<HeaderProps> = ({ activeSectionId }) => {
                 data-active={isActive ? 'true' : 'false'}
                 className={`nav-link-indicator text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 py-1 ${
                   isActive
-                    ? 'text-[#1E6FA8]'
-                    : 'text-[#1B2A36] hover:text-[#1E6FA8]'
+                    ? 'text-[#2676A5]'
+                    : 'text-[#28343C] hover:text-[#2676A5]'
                 }`}
               >
                 {link.label}
@@ -88,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSectionId }) => {
         <div className="flex items-center gap-2.5 shrink-0">
           <a
             href="#free-quote"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded text-sm font-semibold bg-[#F59E0B] text-[#1B2A36] hover:bg-[#D97706] active:scale-[0.99] transition-all duration-150 whitespace-nowrap shrink-0 shadow-xs"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold bg-[#D99A32] text-[#102F46] hover:bg-[#E2AD56] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md whitespace-nowrap shrink-0"
           >
             Get a Free Quote
           </a>
@@ -99,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSectionId }) => {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-[#E2E8ED] text-[#1B2A36] hover:bg-[#F4F8FB] transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-[#C5CDD2] text-[#102F46] hover:bg-white transition-colors"
           >
             {mobileOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
@@ -110,7 +110,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSectionId }) => {
       {mobileOpen && (
         <div
           id="mobile-nav-panel"
-          className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-white border-t border-[#E2E8ED] overflow-y-auto"
+          className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-[#F5F3EE] border-t border-[#D8DDDF] overflow-y-auto"
         >
           <nav
             aria-label="Mobile navigation"
@@ -123,29 +123,29 @@ export const Header: React.FC<HeaderProps> = ({ activeSectionId }) => {
                   key={link.id}
                   href={link.href}
                   onClick={handleMobileNavClick}
-                  className={`px-3 py-3 rounded text-base font-medium transition-colors flex items-center justify-between ${
+                  className={`flex items-center justify-between px-3 py-3 text-base font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#F4F8FB] text-[#1E6FA8]'
-                      : 'text-[#1B2A36] hover:bg-[#F4F8FB]'
+                      ? 'bg-white text-[#2676A5]'
+                      : 'text-[#28343C] hover:bg-white'
                   }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (
-                    <span className="text-xs font-medium text-[#1E6FA8]">Current</span>
+                    <span className="text-xs font-semibold text-[#2676A5]">Current</span>
                   )}
                 </a>
               );
             })}
 
-            <div className="pt-4 mt-3 border-t border-[#E2E8ED] flex flex-col gap-3">
+            <div className="mt-3 flex flex-col gap-3 border-t border-[#D8DDDF] pt-4">
               <a
                 href="#free-quote"
                 onClick={handleMobileNavClick}
-                className="w-full inline-flex items-center justify-center px-5 py-3.5 rounded text-base font-semibold bg-[#F59E0B] text-[#1B2A36] hover:bg-[#D97706] transition-colors"
+                className="w-full inline-flex items-center justify-center px-5 py-3.5 text-base font-semibold bg-[#D99A32] text-[#102F46] hover:bg-[#E2AD56] transition-all duration-200 hover:shadow-md"
               >
                 Get a Free Quote
               </a>
-              <p className="text-xs text-[#647482] text-center">
+              <p className="text-center text-xs text-[#5E6A71]">
                 {SITE_CONFIG.address} · {SITE_CONFIG.phone}
               </p>
             </div>

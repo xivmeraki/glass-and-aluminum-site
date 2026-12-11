@@ -13,19 +13,19 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="section-divider bg-white py-16 sm:py-20 lg:py-24"
+      className="bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="reveal-on-scroll mb-10">
-          <p className="text-xs font-semibold tracking-[0.12em] text-[#1E6FA8] uppercase mb-2">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#2676A5]">
             COMMON QUESTIONS
           </p>
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F3D5E] tracking-tight">
+          <h2 className="font-heading text-4xl leading-tight tracking-tight text-[#102F46] sm:text-5xl">
             Frequently Asked Questions
           </h2>
         </div>
 
-        <div className="reveal-on-scroll divide-y divide-[#E2E8ED] border-y border-[#E2E8ED]">
+        <div className="reveal-on-scroll divide-y divide-[#D8DDDF] border-y border-[#D8DDDF]">
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             const buttonId = `${item.id}-btn`;
@@ -35,7 +35,7 @@ export const FaqSection: React.FC = () => {
               <div
                 key={item.id}
                 className={`transition-colors duration-150 ${
-                  isOpen ? 'bg-[#F4F8FB]/70' : 'bg-white'
+                  isOpen ? 'bg-[#F5F3EE]' : 'bg-white'
                 }`}
               >
                 <h3>
@@ -45,17 +45,17 @@ export const FaqSection: React.FC = () => {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => handleToggle(index)}
-                    className="w-full py-5 px-4 sm:px-5 text-left flex items-center justify-between gap-4 hover:bg-[#F4F8FB] transition-colors cursor-pointer"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-5 text-left transition-colors hover:bg-[#F5F3EE] sm:px-5"
                   >
                     <span
                       className={`font-heading text-base sm:text-lg font-medium ${
-                        isOpen ? 'text-[#1E6FA8]' : 'text-[#0F3D5E]'
+                        isOpen ? 'text-[#2676A5]' : 'text-[#102F46]'
                       }`}
                     >
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#1E6FA8] shrink-0 transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 text-[#2676A5] transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : 'rotate-0'
                       }`}
                       aria-hidden="true"
@@ -71,7 +71,7 @@ export const FaqSection: React.FC = () => {
                   className="faq-panel"
                 >
                   <div className="faq-panel-inner">
-                    <p className="px-4 sm:px-5 pb-5 text-sm sm:text-base text-[#647482] leading-relaxed max-w-3xl">
+                    <p className="max-w-3xl px-4 pb-5 text-sm leading-relaxed text-[#5E6A71] sm:px-5 sm:text-base">
                       {item.answer}
                     </p>
                   </div>

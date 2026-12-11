@@ -5,19 +5,19 @@ import { GlassPaneLogo } from './GlassPaneLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="section-divider bg-[#F4F8FB] text-[#1B2A36] pt-12 pb-24 sm:pb-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#C9D1D8]">
+    <footer className="bg-[#102F46] pb-24 pt-14 text-white sm:pb-12">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-8 border-b border-white/20 pb-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-3">
             <a
               href="#top"
-              className="inline-flex items-center gap-2.5 text-[#0F3D5E] font-heading font-semibold text-lg tracking-tight"
+              className="inline-flex items-center gap-2.5 font-heading text-lg tracking-tight text-white"
             >
-              <GlassPaneLogo className="w-7 h-7 text-[#0F3D5E]" />
+              <GlassPaneLogo className="w-7 h-7 text-white" />
               <span>{SITE_CONFIG.wordmark}</span>
             </a>
-            <p className="text-sm text-[#647482] max-w-sm leading-relaxed">
+            <p className="max-w-sm text-sm leading-7 text-white/65">
               Custom glass and aluminum fabrication and installation serving homeowners and
               businesses in Tayabas City and across Quezon Province. {SITE_CONFIG.tagline}
             </p>
@@ -25,15 +25,15 @@ export const Footer: React.FC = () => {
 
           {/* Quick Navigation Links */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="font-heading text-sm font-semibold text-[#0F3D5E]">
+            <h3 className="font-heading text-lg text-white">
               Quick Links
             </h3>
-            <ul className="grid grid-cols-2 md:grid-cols-1 gap-2 text-sm">
+            <ul className="grid grid-cols-2 gap-2 text-sm md:grid-cols-1">
               {NAV_LINKS.map((link) => (
                 <li key={link.id}>
                   <a
                     href={link.href}
-                    className="text-[#647482] hover:text-[#1E6FA8] transition-colors"
+                    className="text-white/65 transition-colors hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href="#free-quote"
-                  className="text-[#1E6FA8] font-medium hover:text-[#0F3D5E] transition-colors"
+                  className="font-semibold text-[#D99A32] transition-colors hover:text-white"
                 >
                   Free Estimate
                 </a>
@@ -52,15 +52,15 @@ export const Footer: React.FC = () => {
 
           {/* Contact Information */}
           <div className="md:col-span-4 space-y-3">
-            <h3 className="font-heading text-sm font-semibold text-[#0F3D5E]">
+            <h3 className="font-heading text-lg text-white">
               Contact Info
             </h3>
-            <ul className="space-y-2 text-sm text-[#647482]">
+            <ul className="space-y-2 text-sm text-white/65">
               <li>{SITE_CONFIG.address}</li>
               <li>
                 <a
                   href={formatTelHref(SITE_CONFIG.phone)}
-                  className="text-[#1E6FA8] hover:text-[#0F3D5E] font-medium tabular-nums"
+                  className="font-semibold tabular-nums text-[#D99A32] hover:text-white"
                 >
                   {SITE_CONFIG.phone}
                 </a>
@@ -68,7 +68,7 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="hover:text-[#1E6FA8] transition-colors break-all"
+                  className="break-all transition-colors hover:text-white"
                 >
                   {SITE_CONFIG.email}
                 </a>
@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
                   href={SITE_CONFIG.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#1E6FA8] transition-colors break-all"
+                  className="break-all transition-colors hover:text-white"
                 >
                   {SITE_CONFIG.facebookDisplay}
                 </a>
@@ -88,7 +88,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#647482]">
+        <div className="flex flex-col items-start justify-between gap-2 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
           <p>
             &copy; {SITE_CONFIG.copyrightYear} {SITE_CONFIG.businessName}. All rights reserved.
           </p>
