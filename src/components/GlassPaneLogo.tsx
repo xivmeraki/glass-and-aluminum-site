@@ -2,19 +2,12 @@ import React from 'react';
 import type { ServiceIconKey, ProcessStep } from '../config/siteConfig';
 
 export const GlassPaneLogo: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
-  <svg
-    viewBox="0 0 32 32"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
+  <img
+    src="/images/ml-glass-icon-transparent.png"
+    alt=""
     aria-hidden="true"
-  >
-    <rect x="2.5" y="3.5" width="27" height="25" rx="2" stroke="currentColor" strokeWidth="2" />
-    <line x1="16" y1="3.5" x2="16" y2="28.5" stroke="currentColor" strokeWidth="1.75" />
-    <line x1="7" y1="11" x2="12.5" y2="7" stroke="#2676A5" strokeWidth="1.75" strokeLinecap="round" />
-    <line x1="7.5" y1="15" x2="12.5" y2="11.5" stroke="#2676A5" strokeWidth="1.4" strokeLinecap="round" />
-    <line x1="19.5" y1="20.5" x2="25" y2="16.5" stroke="#2676A5" strokeWidth="1.75" strokeLinecap="round" />
-  </svg>
+    className={className}
+  />
 );
 
 export const ServiceIcon: React.FC<{ icon: ServiceIconKey; className?: string }> = ({
