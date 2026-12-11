@@ -320,7 +320,7 @@ export const GalleryAndComparisonSection: React.FC = () => {
               <ImageSlot
                 slot={activeLightboxItem.image}
                 priority
-                imgClassName="transition-transform duration-500 hover:scale-[1.015]"
+                imgClassName="!object-contain"
               />
 
               <button
